@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site chrome (header, footer, floating WhatsApp/back-to-top/popups) lives in `src/components/site` and is mounted once in `__root.tsx`; pages only render content.
+- Estimator math lives in `src/lib/estimator.ts` (pure, tested in `src/test/estimator.test.ts`); UI must not duplicate rates.
+- Contact inquiries are validated with zod and inserted server-side via `submitInquiry` into `contact_submissions` (RLS on, no public policies).
