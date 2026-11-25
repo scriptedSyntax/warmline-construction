@@ -31,7 +31,7 @@ export function SiteFooter() {
             href={whatsappLink("Hello Ledanie, I'd like to discuss a project.")}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center rounded-full border border-ink px-[18px] text-[13px] transition-colors hover:bg-ink hover:text-lime"
+            className="inline-flex h-10 items-center rounded-full border border-ink px-[18px] text-[13px] shadow-hair transition-[background-color,color,box-shadow] duration-200 hover:bg-ink hover:text-lime hover:shadow-raise"
           >
             WhatsApp us
           </a>

@@ -75,7 +75,7 @@ function Contact() {
     }
   };
 
-  const input = "mt-2 h-12 w-full rounded-[6px] border bg-paper px-4 text-[15px] outline-none transition-colors focus:border-ink";
+  const input = "mt-2 h-12 w-full rounded-[6px] border bg-paper px-4 text-[15px] shadow-hair outline-none transition-[border-color,box-shadow] focus:border-ink focus:shadow-raise";
   const err = (k: Field) => errors[k] && <p className="mt-1.5 text-[12px] text-destructive">{errors[k]}</p>;
   const cls = (k: Field) => `${input} ${errors[k] ? "border-destructive" : "border-hair"}`;
 
@@ -96,14 +96,14 @@ function Contact() {
             </div>
           ))}
           <a href={whatsappLink("Hello Ledanie, I'd like to discuss a project.")} target="_blank" rel="noreferrer"
-            className="inline-flex h-12 items-center gap-2.5 rounded-full border border-ink px-6 text-[14px] transition-colors hover:bg-ink hover:text-lime">
+            className="inline-flex h-12 items-center gap-2.5 rounded-full border border-ink px-6 text-[14px] shadow-hair transition-[background-color,color,box-shadow] duration-200 hover:bg-ink hover:text-lime hover:shadow-raise">
             <WhatsAppGlyph className="h-4 w-4" /> Chat on WhatsApp
           </a>
         </div>
 
         <div className="order-1 md:col-span-7 md:col-start-1 md:row-start-1">
           {status === "sent" ? (
-            <div className="animate-in fade-in rounded-[10px] bg-chalk p-8 duration-500 md:p-12">
+            <div className="animate-in fade-in rounded-[10px] bg-chalk p-8 shadow-raise duration-500 md:p-12">
               <span className="grid h-11 w-11 place-items-center rounded-full bg-terra text-primary-foreground"><Check className="h-5 w-5" /></span>
               <h2 className="mt-6 text-[26px] font-medium tracking-[-0.025em]">Thank you, {form.name.split(" ")[0]}.</h2>
               <p className="mt-3 text-[15px] leading-6 text-stone">Your inquiry is with our team. We'll call you on {form.phone} within one working day. For anything urgent, WhatsApp us directly.</p>
@@ -111,7 +111,7 @@ function Contact() {
                 className="mt-8 border-b border-ink pb-0.5 text-[13px] hover:text-terra">Send another inquiry</button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} noValidate className="rounded-[10px] border border-hair bg-paper p-6 md:p-10">
+            <form onSubmit={onSubmit} noValidate className="rounded-[10px] border border-hair bg-paper p-6 shadow-raise md:p-10">
               <div className="flex items-center gap-2" aria-label={`Step ${step + 1} of 4`}>
                 {STEPS.map((l, i) => (
                   <div key={l} className="flex-1">
@@ -126,7 +126,7 @@ function Contact() {
                   <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
                     {TYPES.map((t) => (
                       <button key={t} type="button" onClick={() => { set("projectType", t); setStep(1); }}
-                        className={`rounded-[6px] border px-4 py-3.5 text-left text-[14px] transition-colors hover:border-terra ${form.projectType === t ? "border-terra bg-chalk text-terra" : "border-hair"}`}>{t}</button>
+                        className={`rounded-[6px] border px-4 py-3.5 text-left text-[14px] shadow-hair transition-[background-color,border-color,box-shadow] duration-200 hover:border-terra hover:shadow-raise ${form.projectType === t ? "border-terra bg-chalk text-terra shadow-raise" : "border-hair"}`}>{t}</button>
                     ))}
                   </div>
                   {err("projectType")}
@@ -163,9 +163,9 @@ function Contact() {
               <div className="mt-8 flex items-center gap-4 border-t border-hair pt-6">
                 {step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="inline-flex items-center gap-1 text-[13px] text-stone hover:text-ink"><ArrowLeft className="h-4 w-4" /> Back</button>}
                 {step < 3 ? (
-                  <button type="button" onClick={next} className="ml-auto inline-flex h-12 items-center gap-2 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-ink">Continue <ArrowRight className="h-4 w-4" /></button>
+                  <button type="button" onClick={next} className="ml-auto inline-flex h-12 items-center gap-2 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">Continue <ArrowRight className="h-4 w-4" /></button>
                 ) : (
-                  <button type="submit" disabled={status === "sending"} className="ml-auto inline-flex h-12 items-center gap-2 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-ink disabled:opacity-70">
+                  <button type="submit" disabled={status === "sending"} className="ml-auto inline-flex h-12 items-center gap-2 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up disabled:opacity-70">
                     {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
                     {status === "sending" ? "Sending…" : "Send inquiry"}
                   </button>

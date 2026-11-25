@@ -40,7 +40,7 @@ function Services() {
         {CORE.map((c, i) => (
           <article key={c.n} className="grid gap-8 border-b border-hair py-14 md:grid-cols-12 md:gap-6 md:py-20">
             <div className={`md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}>
-              <div className="overflow-hidden rounded-[6px]">
+              <div className="overflow-hidden rounded-[6px] shadow-raise">
                 <img src={c.img} alt={c.title} loading="lazy" width={1600} height={1000} className="h-[240px] w-full object-cover object-left transition-transform duration-700 hover:scale-[1.03] md:h-[360px]" />
               </div>
             </div>
@@ -67,7 +67,7 @@ function Services() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {SPECIAL.map((s) => (
-            <div key={s.title} className="group rounded-[6px] border border-hair bg-chalk p-8 transition-all duration-300 hover:-translate-y-1 hover:border-ink/25">
+            <div key={s.title} className="group rounded-[6px] border border-hair bg-chalk p-8 shadow-raise transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift">
               <s.icon className="h-5 w-5 text-terra" strokeWidth={1.4} />
               <h3 className="mt-10 text-[19px] font-medium tracking-[-0.015em]">{s.title}</h3>
               <p className="mt-3 text-[14px] leading-[22px] text-stone">{s.text}</p>
@@ -78,7 +78,7 @@ function Services() {
 
       <CtaBanner title="Have drawings or a site in mind? Get a ballpark figure first.">
         <div className="flex flex-wrap items-center gap-6">
-          <Link to="/estimator" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground hover:bg-ink">Launch Cost Estimator <span aria-hidden="true">→</span></Link>
+          <Link to="/estimator" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">Launch Cost Estimator <span aria-hidden="true">→</span></Link>
           <Link to="/contact" className="border-b border-ink pb-0.5 text-[14px] hover:text-terra">Talk to us</Link>
         </div>
       </CtaBanner>

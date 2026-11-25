@@ -109,7 +109,7 @@ function Estimator() {
               const on = type === t.id;
               return (
                 <button key={t.id} type="button" role="radio" aria-checked={on} onClick={() => pickType(t.id)}
-                  className={`group rounded-[14px] border bg-paper p-2 text-left transition-all duration-300 ${on ? "border-terra shadow-[0_0_0_3px_color-mix(in_oklab,var(--terra)_12%,transparent)]" : "border-hair hover:border-ink/30"}`}>
+                  className={`group rounded-[14px] border bg-paper p-2 text-left shadow-raise transition-[box-shadow,transform,border-color] duration-300 ${on ? "border-terra shadow-lift ring-[3px] ring-terra/12" : "border-hair hover:border-ink/30 hover:shadow-lift"}`}>
                   <div className="overflow-hidden rounded-[8px]">
                     <img src={t.img} alt="" loading="lazy" width={1600} height={900} className="h-[112px] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -143,7 +143,7 @@ function Estimator() {
               <div className="flex rounded-full border border-hair p-1 sm:ml-auto" role="radiogroup" aria-label="Number of storeys">
                 {[1, 2, 3, 4].map((n) => (
                   <button key={n} type="button" role="radio" aria-checked={storeys === n} onClick={() => setStoreys(n)}
-                    className={`h-9 min-w-[52px] rounded-full px-3 text-[13px] transition-colors ${storeys === n ? "bg-ink text-lime" : "text-stone hover:text-ink"}`}>
+                    className={`h-9 min-w-[52px] rounded-full px-3 text-[13px] transition-[background-color,color,box-shadow] duration-200 ${storeys === n ? "bg-ink text-lime shadow-btn" : "text-stone hover:text-ink"}`}>
                     {n === 4 ? "4+" : n}
                   </button>
                 ))}
@@ -160,7 +160,7 @@ function Estimator() {
                 const on = method === m;
                 return (
                   <button key={m} type="button" role="radio" aria-checked={on} onClick={() => { setMethod(m); setReached((v) => Math.max(v, 2)); }}
-                    className={`rounded-[14px] border bg-paper px-6 py-6 text-left transition-all duration-300 ${on ? "border-terra shadow-[0_0_0_3px_color-mix(in_oklab,var(--terra)_12%,transparent)]" : "border-hair hover:border-ink/30"}`}>
+                    className={`rounded-[14px] border bg-paper px-6 py-6 text-left shadow-raise transition-[box-shadow,transform,border-color] duration-300 ${on ? "border-terra shadow-lift ring-[3px] ring-terra/12" : "border-hair hover:border-ink/30 hover:shadow-lift"}`}>
                     <div className="flex items-center gap-3">
                       <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${on ? "border-terra" : "border-stone"}`}>
                         {on && <span className="h-2 w-2 rounded-full bg-terra" />}
@@ -174,13 +174,13 @@ function Estimator() {
               })}
             </div>
           ) : (
-            <p className="mt-6 rounded-[14px] border border-hair bg-paper px-6 py-6 text-[14px] text-stone">
+            <p className="mt-6 rounded-[14px] border border-hair bg-paper px-6 py-6 text-[14px] text-stone shadow-raise">
               Road and civil works use conventional earthworks, sub-base and paving — no wall system to choose.
             </p>
           )}
         </section>
 
-        <section ref={refs[3]} className="mx-auto mt-16 max-w-[600px] rounded-[14px] bg-chalk px-6 py-10 text-center md:mt-20 md:px-10">
+        <section ref={refs[3]} className="mx-auto mt-16 max-w-[600px] rounded-[14px] bg-chalk px-6 py-10 text-center shadow-raise md:mt-20 md:px-10">
           <p className="text-[12px] text-stone">Estimated range</p>
           <p key={range} className="mt-4 animate-in fade-in text-[36px] font-semibold leading-none tracking-[-0.04em] tabular-nums duration-300 md:text-[44px]" aria-live="polite">
             {range}
@@ -193,7 +193,7 @@ function Estimator() {
             {BREAKDOWN[type].map((b) => <span key={b.label}>{b.label} {b.pct}%</span>)}
           </div>
           <a href={whatsappLink(message)} target="_blank" rel="noreferrer" onClick={() => setReached(3)}
-            className="mt-10 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-terra px-6 py-3 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-ink">
+            className="mt-10 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-terra px-6 py-3 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">
             <WhatsAppGlyph className="h-4 w-4 shrink-0" />
             Send Spec to WhatsApp for Detailed BOQ
           </a>

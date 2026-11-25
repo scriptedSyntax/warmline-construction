@@ -63,7 +63,7 @@ function Home() {
             Licensed contractors delivering schools, roads and water works across Kenya, on time and to the drawing.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-9 md:mt-11">
-            <Link to="/estimator" className="flex h-12 items-center rounded-full bg-terra px-[26px] text-[14px] font-medium text-primary-foreground transition-colors hover:bg-ink">
+            <Link to="/estimator" className="flex h-12 items-center rounded-full bg-terra px-[26px] text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow,transform] duration-200 hover:bg-ink hover:shadow-btn-up">
               Estimate Your Build
             </Link>
             <Link to="/projects" className="border-b border-ink pb-0.5 text-[14px] transition-colors hover:border-terra hover:text-terra">
@@ -73,12 +73,12 @@ function Home() {
         </div>
         </div>
         <div className="relative col-span-12 mt-10 lg:col-span-5 lg:mt-0">
-          <img src={stairs} alt="Concrete stairway with crisp shadows" width={900} height={1100} className="h-[340px] w-full rounded-[10px] object-cover md:h-[460px]" />
-          <div className="absolute -left-3 bottom-8 flex items-center gap-3 rounded-[10px] border border-hair bg-lime p-4 shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--ink)_40%,transparent)] md:-left-8">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-terra text-primary-foreground"><Building2 className="h-5 w-5" /></span>
+          <img src={stairs} alt="Concrete stairway with crisp shadows" width={900} height={1100} className="h-[340px] w-full rounded-[10px] object-cover shadow-raise md:h-[460px]" />
+          <div className="absolute -left-3 bottom-8 flex items-center gap-3 rounded-[10px] border border-hair bg-lime p-4 shadow-float md:-left-8">
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-terra text-primary-foreground shadow-btn"><Building2 className="h-5 w-5" /></span>
             <div><p className="text-[15px] font-medium">120+ structures</p><p className="text-[12px] text-stone">delivered to drawing</p></div>
           </div>
-          <div className="absolute -top-4 right-4 flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12px] text-lime">
+          <div className="absolute -top-4 right-4 flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12px] text-lime shadow-raise">
             <Star className="h-3.5 w-3.5 fill-terra text-terra" /> NCA Class 5
           </div>
         </div>
@@ -88,7 +88,7 @@ function Home() {
         <img src={hero} alt="White cantilevered concrete roof against a pale sky" width={1600} height={912} className="h-[280px] w-full rounded-[6px] object-cover md:h-[420px]" />
         <div className="relative -mt-12 grid grid-cols-2 gap-3 px-3 md:-mt-[90px] md:gap-6 md:px-12 lg:grid-cols-4">
           {STATS.map((s) => (
-            <div key={s.l} className="rounded-[6px] border border-hair bg-chalk p-5 transition-transform duration-300 hover:-translate-y-1 md:p-9">
+            <div key={s.l} className="rounded-[6px] border border-hair bg-chalk p-5 shadow-raise transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift md:p-9">
               <span className="mb-4 grid h-10 w-10 place-items-center rounded-full bg-lime text-terra md:mb-6"><s.icon className="h-5 w-5" strokeWidth={1.6} /></span>
               <p className="text-[30px] font-medium leading-none tracking-[-0.04em] md:text-[44px] xl:text-[52px]">{s.v}</p>
               <p className="mt-3 text-[12px] text-stone md:mt-[18px] md:text-[13px]">{s.l}</p>
@@ -124,7 +124,7 @@ function Home() {
       </section>
 
       <section className="container-x">
-        <div className="grid overflow-hidden rounded-[6px] bg-sand md:grid-cols-2">
+        <div className="grid overflow-hidden rounded-[6px] bg-sand shadow-raise md:grid-cols-2">
           <div className="flex flex-col justify-center p-8 md:p-[72px]">
             <p className="eyebrow">Modern Tech</p>
             <h2 className="mt-5 text-[32px] font-medium leading-9 tracking-[-0.03em] md:text-[40px] md:leading-[44px]">EPS panel prefabrication.</h2>
@@ -144,7 +144,7 @@ function Home() {
       </section>
 
       <section className="container-x py-24 md:py-[160px]">
-        <Link to="/projects" search={{ p: featured.slug }} className="group relative block rounded-[10px] border border-hair p-3 md:p-4">
+        <Link to="/projects" search={{ p: featured.slug }} className="group relative block rounded-[10px] border border-hair bg-lime p-3 shadow-raise transition-[box-shadow,transform] duration-300 hover:shadow-lift md:p-4">
           <div className="overflow-hidden rounded-[4px]">
             <img src={featured.image} alt={featured.title} loading="lazy" width={1600} height={912} className="h-[380px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] md:h-[540px]" />
           </div>
@@ -157,7 +157,7 @@ function Home() {
         </Link>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {more.map((p) => (
-            <Link key={p.slug} to="/projects" search={{ p: p.slug }} className="group rounded-[10px] border border-hair p-3 transition-colors hover:border-ink/30 md:p-4">
+            <Link key={p.slug} to="/projects" search={{ p: p.slug }} className="group block rounded-[10px] border border-hair bg-lime p-3 shadow-raise transition-[box-shadow,transform,border-color] duration-300 hover:border-ink/30 hover:shadow-lift md:p-4">
               <div className="overflow-hidden rounded-[4px]">
                 <img src={p.image} alt={p.title} loading="lazy" width={1600} height={1008} className="h-[220px] w-full object-cover object-left transition-transform duration-700 group-hover:scale-[1.03] md:h-[280px]" />
               </div>
@@ -190,7 +190,7 @@ function Home() {
 
       <div className="pt-24 md:pt-[120px]" />
       <CtaBanner title="Planning a build? Get a ballpark cost in 60 seconds.">
-        <Link to="/estimator" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-ink">
+        <Link to="/estimator" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">
           Launch Cost Estimator <span aria-hidden="true">→</span>
         </Link>
       </CtaBanner>

@@ -14,7 +14,7 @@ export function PageHeader({ title, subtitle, eyebrow }: { title: string; subtit
 export function CtaBanner({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="container-x pb-24 md:pb-[120px]">
-      <div className="flex flex-col items-start gap-8 rounded-[6px] bg-sand px-8 py-12 md:flex-row md:items-center md:px-14 md:py-[56px]">
+      <div className="flex flex-col items-start gap-8 rounded-[6px] bg-sand px-8 py-12 shadow-raise md:flex-row md:items-center md:px-14 md:py-[56px]">
         <p className="max-w-[560px] text-[22px] font-medium leading-[28px] tracking-[-0.02em] md:text-[24px]">{title}</p>
         <div className="md:ml-auto">{children}</div>
       </div>

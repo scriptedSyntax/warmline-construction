@@ -86,7 +86,7 @@ export function FloatingActions() {
       <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 md:bottom-8 md:right-8">
         {waOpen && (
           <div role="dialog" aria-label="Chat with Ledanie on WhatsApp"
-            className="flex w-[min(340px,calc(100vw-40px))] animate-in fade-in slide-in-from-bottom-3 flex-col overflow-hidden rounded-[12px] border border-hair bg-lime shadow-[0_24px_60px_-24px_color-mix(in_oklab,var(--ink)_35%,transparent)] duration-300">
+            className="flex w-[min(340px,calc(100vw-40px))] animate-in fade-in slide-in-from-bottom-3 flex-col overflow-hidden rounded-[12px] border border-hair bg-lime shadow-float duration-300">
             <div className="flex items-center gap-3 bg-ink px-4 py-3.5 text-lime">
               <span className="grid h-9 w-9 place-items-center rounded-full bg-whatsapp text-paper"><WhatsAppGlyph className="h-5 w-5" /></span>
               <div><p className="text-[14px] font-medium">Ledanie Construction</p><p className="flex items-center gap-1.5 text-[11px] text-lime/70"><span className="h-1.5 w-1.5 rounded-full bg-whatsapp" /> Online · replies within the hour</p></div>
@@ -96,26 +96,26 @@ export function FloatingActions() {
               <p className="max-w-[85%] rounded-[10px] rounded-tl-[2px] bg-paper px-3.5 py-2.5 text-[13px] leading-5">Hello 👋 Planning a build? Type your question and we'll continue on WhatsApp.</p>
               <div className="flex flex-col items-end gap-1.5 pt-1">
                 {QUICK.map((q) => (
-                  <button key={q} type="button" onClick={() => sendWa(q)} className="rounded-full border border-hair bg-lime px-3 py-1.5 text-right text-[12px] transition-colors hover:border-terra hover:text-terra">{q}</button>
+                  <button key={q} type="button" onClick={() => sendWa(q)} className="rounded-full border border-hair bg-lime px-3 py-1.5 text-right text-[12px] shadow-hair transition-[border-color,color,box-shadow] duration-200 hover:border-terra hover:text-terra hover:shadow-raise">{q}</button>
                 ))}
               </div>
             </div>
             <form onSubmit={(e) => { e.preventDefault(); sendWa(msg); }} className="flex items-center gap-2 border-t border-hair p-2.5">
               <input value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={500} placeholder="Type a message…" aria-label="Message" autoFocus
                 className="h-10 min-w-0 flex-1 rounded-full bg-paper px-4 text-[13px] outline-none focus:ring-1 focus:ring-ink" />
-              <button type="submit" disabled={!msg.trim()} className="grid h-10 w-10 place-items-center rounded-full bg-whatsapp text-paper disabled:opacity-50" aria-label="Send on WhatsApp"><Send className="h-4 w-4" /></button>
+              <button type="submit" disabled={!msg.trim()} className="grid h-10 w-10 place-items-center rounded-full bg-whatsapp text-paper shadow-btn transition-shadow duration-200 hover:shadow-btn-up disabled:opacity-50" aria-label="Send on WhatsApp"><Send className="h-4 w-4" /></button>
             </form>
           </div>
         )}
         {hint && !waOpen && (
-          <button type="button" onClick={() => setWaOpen(true)} className="animate-in fade-in slide-in-from-bottom-2 rounded-[12px] rounded-br-[2px] border border-hair bg-lime px-4 py-2.5 text-[13px] shadow-[0_12px_30px_-14px_color-mix(in_oklab,var(--ink)_40%,transparent)]">
+          <button type="button" onClick={() => setWaOpen(true)} className="animate-in fade-in slide-in-from-bottom-2 rounded-[12px] rounded-br-[2px] border border-hair bg-lime px-4 py-2.5 text-[13px] shadow-lift">
             Hey, I'm here 👋 Need help?
           </button>
         )}
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className={`grid h-11 w-11 place-items-center rounded-full border border-hair bg-lime text-ink transition-all duration-300 hover:border-ink ${showTop ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`}
+          className={`grid h-11 w-11 place-items-center rounded-full border border-hair bg-lime text-ink shadow-raise transition-[transform,opacity,box-shadow,border-color] duration-300 hover:border-ink hover:shadow-lift ${showTop ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`}
           aria-label="Back to top"
           tabIndex={showTop ? 0 : -1}
         >
@@ -125,7 +125,7 @@ export function FloatingActions() {
           type="button"
           onClick={() => setWaOpen((v) => !v)}
           aria-expanded={waOpen}
-          className="grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-paper shadow-[0_12px_30px_-10px_color-mix(in_oklab,var(--ink)_45%,transparent)] transition-transform hover:scale-105"
+          className="grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-paper shadow-float transition-[transform,box-shadow] duration-200 hover:scale-105 hover:shadow-lift"
           aria-label="Chat on WhatsApp"
         >
           {waOpen ? <X className="h-6 w-6" /> : <WhatsAppGlyph />}
@@ -135,7 +135,7 @@ export function FloatingActions() {
       {offerOpen && (
         <div className="fixed inset-0 z-[60] grid place-items-center p-5" role="dialog" aria-modal="true" aria-labelledby="offer-title">
           <button type="button" className="absolute inset-0 animate-in fade-in bg-ink/40 backdrop-blur-[2px]" onClick={() => setOfferOpen(false)} aria-label="Close" />
-          <div className="relative w-full max-w-[520px] animate-in fade-in zoom-in-95 rounded-[10px] border border-hair bg-lime p-8 duration-300 md:p-12">
+          <div className="relative w-full max-w-[520px] animate-in fade-in zoom-in-95 rounded-[10px] border border-hair bg-lime p-8 shadow-float duration-300 md:p-12">
             <button type="button" onClick={() => setOfferOpen(false)} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full text-stone hover:bg-chalk hover:text-ink" aria-label="Close offer">
               <X className="h-4 w-4" />
             </button>
@@ -145,7 +145,7 @@ export function FloatingActions() {
             </h2>
             <p className="mt-4 text-[15px] leading-6 text-stone">Find out your estimated construction cost in 60 seconds.</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Link to="/estimator" onClick={() => setOfferOpen(false)} className="inline-flex h-12 items-center rounded-full bg-terra px-6 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-ink">
+              <Link to="/estimator" onClick={() => setOfferOpen(false)} className="inline-flex h-12 items-center rounded-full bg-terra px-6 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">
                 Calculate my build cost →
               </Link>
               <button type="button" onClick={() => setOfferOpen(false)} className="border-b border-hair pb-0.5 text-[13px] text-stone hover:text-ink">

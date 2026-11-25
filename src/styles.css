@@ -65,6 +65,16 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* Depth scale: soft elevation built from ink, mapped to shadow-* utilities */
+  --shadow-hair: var(--elev-hair);
+  --shadow-raise: var(--elev-raise);
+  --shadow-lift: var(--elev-lift);
+  --shadow-float: var(--elev-float);
+  --shadow-btn: var(--elev-btn);
+  --shadow-btn-up: var(--elev-btn-up);
+  --shadow-bar: var(--elev-bar);
+  --shadow-bar-up: var(--elev-bar-up);
 }
 
 :root {
@@ -98,6 +108,34 @@
   --border: var(--hair);
   --input: var(--hair);
   --ring: var(--terra);
+
+  /* Depth scale. Every layer is ink at low alpha so shadows stay warm on limestone. */
+  --elev-hair: 0 1px 2px 0 color-mix(in oklab, var(--ink) 6%, transparent);
+  --elev-raise:
+    0 1px 2px 0 color-mix(in oklab, var(--ink) 5%, transparent),
+    0 4px 8px -2px color-mix(in oklab, var(--ink) 7%, transparent),
+    0 16px 28px -14px color-mix(in oklab, var(--ink) 18%, transparent);
+  --elev-lift:
+    0 2px 4px 0 color-mix(in oklab, var(--ink) 7%, transparent),
+    0 10px 20px -6px color-mix(in oklab, var(--ink) 13%, transparent),
+    0 28px 48px -18px color-mix(in oklab, var(--ink) 26%, transparent);
+  --elev-float:
+    0 4px 10px -2px color-mix(in oklab, var(--ink) 12%, transparent),
+    0 20px 44px -14px color-mix(in oklab, var(--ink) 28%, transparent),
+    0 48px 88px -36px color-mix(in oklab, var(--ink) 38%, transparent);
+  --elev-btn:
+    0 1px 2px 0 color-mix(in oklab, var(--ink) 14%, transparent),
+    0 8px 18px -8px color-mix(in oklab, var(--ink) 32%, transparent);
+  --elev-btn-up:
+    0 2px 4px 0 color-mix(in oklab, var(--ink) 16%, transparent),
+    0 14px 28px -10px color-mix(in oklab, var(--ink) 42%, transparent);
+  --elev-bar:
+    0 1px 2px 0 color-mix(in oklab, var(--ink) 12%, transparent),
+    0 10px 24px -12px color-mix(in oklab, var(--ink) 26%, transparent);
+  /* Stronger once the bar floats over page content */
+  --elev-bar-up:
+    0 1px 2px 0 color-mix(in oklab, var(--ink) 16%, transparent),
+    0 14px 30px -10px color-mix(in oklab, var(--ink) 40%, transparent);
 }
 
 @layer base {

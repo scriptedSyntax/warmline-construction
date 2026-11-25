@@ -48,8 +48,8 @@ export function SiteHeader() {
         </div>
       </div>
       <header
-        className={`sticky top-0 z-40 transition-[background-color,border-color] duration-300 ${
-          scrolled ? "border-b border-ink bg-ink/95 text-lime backdrop-blur-md" : "border-b border-ink bg-ink text-lime"
+        className={`sticky top-0 z-40 transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled ? "border-b border-ink bg-ink/95 text-lime shadow-bar-up backdrop-blur-md" : "border-b border-ink bg-ink text-lime shadow-bar"
         }`}
       >
         <div className={`container-x flex items-center transition-[height] duration-300 ${scrolled ? "h-[72px]" : "h-[72px] md:h-[96px]"}`}>
@@ -70,7 +70,7 @@ export function SiteHeader() {
           </nav>
           <Link
             to="/estimator"
-            className="ml-auto hidden h-[38px] items-center rounded-full bg-terra px-5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-lime hover:text-ink sm:flex lg:ml-14"
+            className="ml-auto hidden h-[38px] items-center rounded-full bg-terra px-5 text-[13px] font-medium text-primary-foreground shadow-btn transition-[background-color,color,box-shadow] duration-200 hover:bg-lime hover:text-ink hover:shadow-btn-up sm:flex lg:ml-14"
             activeProps={{ className: "!bg-lime !text-ink" }}
           >
             Cost Estimator
@@ -110,7 +110,7 @@ export function SiteHeader() {
           <Link
             to="/estimator"
             onClick={() => setOpen(false)}
-            className="mt-10 flex h-[52px] items-center justify-center rounded-full bg-terra text-[15px] font-medium text-primary-foreground"
+            className="mt-10 flex h-[52px] items-center justify-center rounded-full bg-terra text-[15px] font-medium text-primary-foreground shadow-btn"
           >
             Cost Estimator
           </Link>

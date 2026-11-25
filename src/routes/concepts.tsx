@@ -60,7 +60,7 @@ function Concepts() {
 
         <div className="mt-14 grid gap-4 md:grid-cols-3 md:gap-6">
           {PILLARS.map((p) => (
-            <div key={p.n} className="rounded-[6px] bg-chalk p-8 transition-transform duration-300 hover:-translate-y-1">
+            <div key={p.n} className="rounded-[6px] bg-chalk p-8 shadow-raise transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift">
               <p className="font-mono text-[11px] text-stone">{p.n}</p>
               <p className="mt-12 text-[44px] font-medium leading-none tracking-[-0.04em]">{p.v}</p>
               <p className="mt-4 text-[17px] font-medium tracking-[-0.01em]">{p.l}</p>
@@ -73,7 +73,7 @@ function Concepts() {
         <div className="mx-auto flex w-full max-w-[440px] rounded-full border border-hair p-1" role="tablist" aria-label="Choose system">
           {([["eps", "EPS Wall Panels"], ["bb", "Beams & Blocks System"]] as const).map(([k, l]) => (
             <button key={k} type="button" role="tab" aria-selected={sys === k} onClick={() => setSys(k)}
-              className={`h-[38px] flex-1 rounded-full text-[12px] font-medium transition-colors duration-300 sm:text-[13px] ${sys === k ? "bg-ink text-lime" : "text-stone hover:text-ink"}`}>
+              className={`h-[38px] flex-1 rounded-full text-[12px] font-medium transition-[background-color,color,box-shadow] duration-300 sm:text-[13px] ${sys === k ? "bg-ink text-lime shadow-btn" : "text-stone hover:text-ink"}`}>
               {l}
             </button>
           ))}
@@ -108,9 +108,9 @@ function Concepts() {
       </section>
 
       <section className="container-x pb-24 md:pb-[120px]">
-        <div className="flex flex-col items-start gap-8 rounded-[6px] bg-sand px-8 py-12 md:flex-row md:items-center md:px-14 md:py-[56px]">
+        <div className="flex flex-col items-start gap-8 rounded-[6px] bg-sand px-8 py-12 shadow-raise md:flex-row md:items-center md:px-14 md:py-[56px]">
           <p className="text-[22px] font-medium tracking-[-0.02em] md:text-[24px]">Ready to calculate your build savings with EPS?</p>
-          <Link to="/estimator" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-ink md:ml-auto">
+          <Link to="/estimator" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up md:ml-auto">
             Launch Cost Estimator <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -121,7 +121,7 @@ function Concepts() {
 
 function Figure({ fig, scale, caption, active, children }: { fig: string; scale: string; caption: string; active: boolean; children: React.ReactNode }) {
   return (
-    <div className={`rounded-[6px] border p-8 transition-colors duration-500 ${active ? "border-terra/60" : "border-hair"}`}>
+    <div className={`rounded-[6px] border bg-lime p-8 shadow-raise transition-[border-color,box-shadow] duration-500 ${active ? "border-terra/60 shadow-lift" : "border-hair"}`}>
       <div className="flex font-mono text-[11px] tracking-[0.14em] text-stone">
         <span>{fig}</span><span className="ml-auto">{scale}</span>
       </div>

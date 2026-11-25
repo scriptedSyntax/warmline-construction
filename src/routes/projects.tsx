@@ -42,7 +42,7 @@ function Projects() {
             const count = s ? PROJECTS.filter((x) => x.sector === s).length : PROJECTS.length;
             return (
               <button key={s ?? "all"} type="button" role="tab" aria-selected={on} onClick={() => setSector(s)}
-                className={`flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] transition-colors ${on ? "bg-ink text-lime" : "border border-hair text-stone hover:border-ink hover:text-ink"}`}>
+                className={`flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] transition-[background-color,color,box-shadow,border-color] duration-200 ${on ? "bg-ink text-lime shadow-btn" : "border border-hair text-stone shadow-hair hover:border-ink hover:text-ink hover:shadow-raise"}`}>
                 {s ?? "All"} <span className={`text-[11px] ${on ? "text-lime/60" : "text-stone/70"}`}>{count}</span>
               </button>
             );
@@ -58,7 +58,7 @@ function Projects() {
           <div key={sector ?? "all"} className="mt-12 grid animate-in fade-in gap-6 duration-500 md:grid-cols-2 lg:gap-8">
             {list.map((x) => (
               <Link key={x.slug} to="/projects" search={(prev) => ({ ...prev, p: x.slug })} resetScroll={false}
-                className="group rounded-[10px] border border-hair p-3 transition-colors hover:border-ink/30 md:p-4">
+                className="group block rounded-[10px] border border-hair bg-lime p-3 shadow-raise transition-[box-shadow,transform,border-color] duration-300 hover:border-ink/30 hover:shadow-lift md:p-4">
                 <div className="overflow-hidden rounded-[4px]">
                   <img src={x.image} alt={x.title} loading="lazy" width={1600} height={1000} className="h-[240px] w-full object-cover object-left transition-transform duration-700 group-hover:scale-[1.03] md:h-[320px]" />
                 </div>
@@ -78,7 +78,7 @@ function Projects() {
       <div className="pb-24 md:pb-[140px]" />
 
       <Dialog open={!!active} onOpenChange={(o) => !o && navigate({ search: (prev) => ({ ...prev, p: undefined }), replace: true, resetScroll: false })}>
-        <DialogContent className="max-h-[92vh] max-w-[920px] gap-0 overflow-y-auto rounded-[10px] border-hair bg-lime p-0">
+        <DialogContent className="max-h-[92vh] max-w-[920px] gap-0 overflow-y-auto rounded-[10px] border-hair bg-lime p-0 shadow-float">
           {active && (
             <>
               <img src={active.image} alt={active.title} width={1600} height={1000} className="h-[220px] w-full rounded-t-[10px] object-cover object-left md:h-[340px]" />
@@ -95,7 +95,7 @@ function Projects() {
                   </ul>
                 </div>
                 <div className="md:col-span-5">
-                  <dl className="rounded-[6px] bg-chalk p-6 text-[14px]">
+                  <dl className="rounded-[6px] bg-chalk p-6 text-[14px] shadow-raise">
                     {[{ label: "Client", value: active.client }, { label: "Location", value: active.location }, { label: "Size", value: active.size }, { label: "Year", value: active.year }, ...active.specs].map((s) => (
                       <div key={s.label} className="flex gap-4 border-b border-hair py-3 last:border-0">
                         <dt className="w-24 shrink-0 text-stone">{s.label}</dt><dd className="min-w-0">{s.value}</dd>
@@ -103,7 +103,7 @@ function Projects() {
                     ))}
                   </dl>
                   <a href={whatsappLink(`Hello Ledanie, I saw the "${active.title}" project and would like something similar.`)} target="_blank" rel="noreferrer"
-                    className="mt-6 flex h-12 items-center justify-center rounded-full bg-terra text-[14px] font-medium text-primary-foreground hover:bg-ink">
+                    className="mt-6 flex h-12 items-center justify-center rounded-full bg-terra text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">
                     Discuss a similar project
                   </a>
                 </div>

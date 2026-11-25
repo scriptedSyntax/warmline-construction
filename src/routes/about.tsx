@@ -43,7 +43,7 @@ function About() {
           <p className="text-stone">We also lead on modern methods — EPS panel walling and beam-and-block slabs — that make good buildings faster and more affordable for Kenyan families.</p>
         </div>
         <div className="md:col-span-3">
-          <div className="rounded-[6px] border border-hair bg-chalk p-6">
+          <div className="rounded-[6px] border border-hair bg-chalk p-6 shadow-raise">
             <p className="flex items-center gap-2 text-[13px] font-medium"><span className="h-1.5 w-1.5 rounded-full bg-terra" />NCA Class 5 Certified</p>
             <p className="mt-3 text-[13px] leading-5 text-stone">Licensed for building and civil works contracts across all 47 counties.</p>
           </div>
@@ -51,7 +51,7 @@ function About() {
       </section>
 
       <section className="container-x py-24 md:py-[140px]">
-        <div className="grid overflow-hidden rounded-[6px] bg-sand md:grid-cols-2">
+        <div className="grid overflow-hidden rounded-[6px] bg-sand shadow-raise md:grid-cols-2">
           <img src={glass} alt="Light through a glass grid ceiling" loading="lazy" width={912} height={1200} className="h-[300px] w-full object-cover md:h-full" />
           <div className="space-y-12 p-8 md:p-[72px]">
             <div>
@@ -92,7 +92,7 @@ function About() {
       </section>
 
       <CtaBanner title="Let's talk about your next project.">
-        <Link to="/contact" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground hover:bg-ink">Contact us <span aria-hidden="true">→</span></Link>
+        <Link to="/contact" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">Contact us <span aria-hidden="true">→</span></Link>
       </CtaBanner>
     </>
   );
