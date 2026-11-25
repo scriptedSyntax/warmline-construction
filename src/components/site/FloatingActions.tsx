@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUp, X } from "lucide-react";
+import { ArrowUp, Send, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { whatsappLink } from "@/lib/site";
 
@@ -33,15 +33,26 @@ export function FloatingActions() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // WhatsApp quick-chat prompt after 4s, once per visit.
+  const [hint, setHint] = useState(false);
+  const [msg, setMsg] = useState("");
+  // "Hey, I'm here" nudge after 4s, then every 45s while the chat is closed.
   useEffect(() => {
-    if (sessionStorage.getItem(WA_KEY)) return;
-    const t = window.setTimeout(() => {
-      setWaOpen(true);
-      sessionStorage.setItem(WA_KEY, "1");
-    }, 4000);
-    return () => window.clearTimeout(t);
-  }, []);
+    if (waOpen) { setHint(false); return; }
+    let hide: number | undefined;
+    const show = () => { setHint(true); window.clearTimeout(hide); hide = window.setTimeout(() => setHint(false), 6000); };
+    const first = window.setTimeout(show, sessionStorage.getItem(WA_KEY) ? 45000 : 4000);
+    const every = window.setInterval(show, 45000);
+    sessionStorage.setItem(WA_KEY, "1");
+    return () => { window.clearTimeout(first); window.clearInterval(every); window.clearTimeout(hide); };
+  }, [waOpen]);
+
+  const sendWa = (text: string) => {
+    const t = text.trim();
+    if (!t) return;
+    window.open(whatsappLink(t), "_blank", "noopener,noreferrer");
+    setMsg("");
+    setWaOpen(false);
+  };
 
   // Estimate offer after 15s or on exit intent, once per visit, never on the estimator itself.
   useEffect(() => {
@@ -74,29 +85,32 @@ export function FloatingActions() {
     <>
       <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 md:bottom-8 md:right-8">
         {waOpen && (
-          <div
-            role="dialog"
-            aria-label="Chat with Ledanie on WhatsApp"
-            className="w-[min(320px,calc(100vw-40px))] animate-in fade-in slide-in-from-bottom-3 rounded-[10px] border border-hair bg-lime p-5 shadow-[0_24px_60px_-24px_color-mix(in_oklab,var(--ink)_35%,transparent)] duration-300"
-          >
-            <div className="flex items-start">
-              <div>
-                <p className="eyebrow">Ledanie · Online</p>
-                <p className="mt-2 text-[17px] font-medium tracking-[-0.01em]">Hello 👋 Planning a build?</p>
-                <p className="mt-1 text-[13px] leading-5 text-stone">Ask our site team anything — we usually reply within the hour.</p>
+          <div role="dialog" aria-label="Chat with Ledanie on WhatsApp"
+            className="flex w-[min(340px,calc(100vw-40px))] animate-in fade-in slide-in-from-bottom-3 flex-col overflow-hidden rounded-[12px] border border-hair bg-lime shadow-[0_24px_60px_-24px_color-mix(in_oklab,var(--ink)_35%,transparent)] duration-300">
+            <div className="flex items-center gap-3 bg-ink px-4 py-3.5 text-lime">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-whatsapp text-paper"><WhatsAppGlyph className="h-5 w-5" /></span>
+              <div><p className="text-[14px] font-medium">Ledanie Construction</p><p className="flex items-center gap-1.5 text-[11px] text-lime/70"><span className="h-1.5 w-1.5 rounded-full bg-whatsapp" /> Online · replies within the hour</p></div>
+              <button type="button" onClick={() => setWaOpen(false)} className="ml-auto grid h-8 w-8 place-items-center rounded-full text-lime/70 hover:text-lime" aria-label="Close chat"><X className="h-4 w-4" /></button>
+            </div>
+            <div className="space-y-2 bg-chalk p-4">
+              <p className="max-w-[85%] rounded-[10px] rounded-tl-[2px] bg-paper px-3.5 py-2.5 text-[13px] leading-5">Hello 👋 Planning a build? Type your question and we'll continue on WhatsApp.</p>
+              <div className="flex flex-col items-end gap-1.5 pt-1">
+                {QUICK.map((q) => (
+                  <button key={q} type="button" onClick={() => sendWa(q)} className="rounded-full border border-hair bg-lime px-3 py-1.5 text-right text-[12px] transition-colors hover:border-terra hover:text-terra">{q}</button>
+                ))}
               </div>
-              <button type="button" onClick={() => setWaOpen(false)} className="-mr-1 -mt-1 ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full text-stone hover:bg-chalk hover:text-ink" aria-label="Close chat prompt">
-                <X className="h-4 w-4" />
-              </button>
             </div>
-            <div className="mt-4 flex flex-col gap-2">
-              {QUICK.map((q) => (
-                <a key={q} href={whatsappLink(q)} target="_blank" rel="noreferrer" onClick={() => setWaOpen(false)} className="rounded-[6px] border border-hair px-3.5 py-2.5 text-[13px] transition-colors hover:border-terra hover:text-terra">
-                  {q}
-                </a>
-              ))}
-            </div>
+            <form onSubmit={(e) => { e.preventDefault(); sendWa(msg); }} className="flex items-center gap-2 border-t border-hair p-2.5">
+              <input value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={500} placeholder="Type a message…" aria-label="Message" autoFocus
+                className="h-10 min-w-0 flex-1 rounded-full bg-paper px-4 text-[13px] outline-none focus:ring-1 focus:ring-ink" />
+              <button type="submit" disabled={!msg.trim()} className="grid h-10 w-10 place-items-center rounded-full bg-whatsapp text-paper disabled:opacity-50" aria-label="Send on WhatsApp"><Send className="h-4 w-4" /></button>
+            </form>
           </div>
+        )}
+        {hint && !waOpen && (
+          <button type="button" onClick={() => setWaOpen(true)} className="animate-in fade-in slide-in-from-bottom-2 rounded-[12px] rounded-br-[2px] border border-hair bg-lime px-4 py-2.5 text-[13px] shadow-[0_12px_30px_-14px_color-mix(in_oklab,var(--ink)_40%,transparent)]">
+            Hey, I'm here 👋 Need help?
+          </button>
         )}
         <button
           type="button"
@@ -107,15 +121,15 @@ export function FloatingActions() {
         >
           <ArrowUp className="h-4 w-4" />
         </button>
-        <a
-          href={whatsappLink("Hello Ledanie, I'd like to discuss a project.")}
-          target="_blank"
-          rel="noreferrer"
+        <button
+          type="button"
+          onClick={() => setWaOpen((v) => !v)}
+          aria-expanded={waOpen}
           className="grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-paper shadow-[0_12px_30px_-10px_color-mix(in_oklab,var(--ink)_45%,transparent)] transition-transform hover:scale-105"
           aria-label="Chat on WhatsApp"
         >
-          <WhatsAppGlyph />
-        </a>
+          {waOpen ? <X className="h-6 w-6" /> : <WhatsAppGlyph />}
+        </button>
       </div>
 
       {offerOpen && (

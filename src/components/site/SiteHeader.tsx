@@ -14,7 +14,7 @@ export const NAV = [
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`text-[20px] font-semibold tracking-[-0.03em] ${className}`}>
-      Ledanie<span className="text-terra">.</span>
+      Ledanie Construction<span className="text-terra">.</span>
     </span>
   );
 }
@@ -49,20 +49,20 @@ export function SiteHeader() {
       </div>
       <header
         className={`sticky top-0 z-40 transition-[background-color,border-color] duration-300 ${
-          scrolled ? "border-b border-hair bg-lime/90 backdrop-blur-md" : "border-b border-transparent bg-lime"
+          scrolled ? "border-b border-ink bg-ink/95 text-lime backdrop-blur-md" : "border-b border-ink bg-ink text-lime"
         }`}
       >
         <div className={`container-x flex items-center transition-[height] duration-300 ${scrolled ? "h-[72px]" : "h-[72px] md:h-[96px]"}`}>
           <Link to="/" aria-label="Ledanie Construction home" onClick={() => setOpen(false)}>
-            <Wordmark />
+            <Wordmark className="text-[18px] md:text-[20px]" />
           </Link>
           <nav className="ml-auto hidden gap-10 text-[13px] lg:flex" aria-label="Main">
             {NAV.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                className="relative py-1 text-stone transition-colors hover:text-ink"
-                activeProps={{ className: "!text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-terra" }}
+                className="relative py-1 text-lime/65 transition-colors hover:text-lime"
+                activeProps={{ className: "!text-lime after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-terra" }}
               >
                 {n.label}
               </Link>
@@ -70,15 +70,15 @@ export function SiteHeader() {
           </nav>
           <Link
             to="/estimator"
-            className="ml-auto hidden h-[38px] items-center rounded-full bg-terra px-5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-ink sm:flex lg:ml-14"
-            activeProps={{ className: "!bg-ink" }}
+            className="ml-auto hidden h-[38px] items-center rounded-full bg-terra px-5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-lime hover:text-ink sm:flex lg:ml-14"
+            activeProps={{ className: "!bg-lime !text-ink" }}
           >
             Cost Estimator
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-hair sm:ml-4 lg:hidden"
+            className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-lime/25 sm:ml-4 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >

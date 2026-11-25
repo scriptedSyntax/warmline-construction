@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { Building2, Star, CalendarCheck, BadgeCheck, Zap, MapPinned, HardHat, Route as RoadIcon, Droplets } from "lucide-react";
+import stairs from "@/assets/concrete-stairs.jpg";
 import hero from "@/assets/hero-cantilever.jpg";
 import glass from "@/assets/eps-glass-grid.jpg";
 import { PROJECTS } from "@/data/projects";
@@ -18,16 +20,16 @@ export const Route = createFileRoute("/")({
 });
 
 const SERVICES = [
-  { n: "01", title: "Building Works", items: ["Schools, halls and institutional blocks to tender spec.", "Residential and mixed-use structural frames.", "Renovation, extension and fit-out."] },
-  { n: "02", title: "Road & Cabro Infrastructure", items: ["Access roads, estate roads and parking to KeRRA and KURA standards.", "Interlocking cabro paving, kerbs and channels.", "Culverts, drainage and storm-water works."] },
-  { n: "03", title: "Water & Sanitation", items: ["Trunk and reticulation sewer lines.", "Elevated tanks, boreholes and water supply networks.", "Septic systems, treatment and ablution blocks."] },
+  { n: "01", icon: HardHat, title: "Building Works", items: ["Schools, halls and institutional blocks to tender spec.", "Residential and mixed-use structural frames.", "Renovation, extension and fit-out."] },
+  { n: "02", icon: RoadIcon, title: "Road & Cabro Infrastructure", items: ["Access roads, estate roads and parking to KeRRA and KURA standards.", "Interlocking cabro paving, kerbs and channels.", "Culverts, drainage and storm-water works."] },
+  { n: "03", icon: Droplets, title: "Water & Sanitation", items: ["Trunk and reticulation sewer lines.", "Elevated tanks, boreholes and water supply networks.", "Septic systems, treatment and ablution blocks."] },
 ];
 
 const STATS = [
-  { v: "10+", l: "Yrs field leadership" },
-  { v: "Class 5", l: "NCA licensed" },
-  { v: "30–50%", l: "EPS speed advantage" },
-  { v: "47", l: "Counties · public & private delivery" },
+  { icon: CalendarCheck, v: "10+", l: "Yrs field leadership" },
+  { icon: BadgeCheck, v: "Class 5", l: "NCA licensed" },
+  { icon: Zap, v: "30–50%", l: "EPS speed advantage" },
+  { icon: MapPinned, v: "47", l: "Counties · public & private delivery" },
 ];
 
 const EPS_COPY = {
@@ -52,10 +54,11 @@ function Home() {
   return (
     <>
       <section className="container-x grid grid-cols-12 gap-6 pb-14 pt-16 md:pb-[72px] md:pt-[120px]">
-        <h1 className="col-span-12 text-[44px] font-medium leading-[46px] tracking-[-0.035em] md:text-[64px] md:leading-[66px] lg:col-span-9 xl:text-[76px] xl:leading-[78px]">
+        <div className="col-span-12 lg:col-span-7">
+        <h1 className="text-[44px] font-medium leading-[46px] tracking-[-0.035em] md:text-[60px] md:leading-[62px] xl:text-[68px] xl:leading-[70px]">
           Building with structural discipline &amp; modern engineering.
         </h1>
-        <div className="col-span-12 mt-6 md:col-span-7 md:mt-10 lg:col-span-5">
+        <div className="mt-6 max-w-[460px] md:mt-10">
           <p className="text-[17px] leading-[27px] text-stone">
             Licensed contractors delivering schools, roads and water works across Kenya, on time and to the drawing.
           </p>
@@ -68,6 +71,17 @@ function Home() {
             </Link>
           </div>
         </div>
+        </div>
+        <div className="relative col-span-12 mt-10 lg:col-span-5 lg:mt-0">
+          <img src={stairs} alt="Concrete stairway with crisp shadows" width={900} height={1100} className="h-[340px] w-full rounded-[10px] object-cover md:h-[460px]" />
+          <div className="absolute -left-3 bottom-8 flex items-center gap-3 rounded-[10px] border border-hair bg-lime p-4 shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--ink)_40%,transparent)] md:-left-8">
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-terra text-primary-foreground"><Building2 className="h-5 w-5" /></span>
+            <div><p className="text-[15px] font-medium">120+ structures</p><p className="text-[12px] text-stone">delivered to drawing</p></div>
+          </div>
+          <div className="absolute -top-4 right-4 flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12px] text-lime">
+            <Star className="h-3.5 w-3.5 fill-terra text-terra" /> NCA Class 5
+          </div>
+        </div>
       </section>
 
       <section className="container-x relative">
@@ -75,6 +89,7 @@ function Home() {
         <div className="relative -mt-12 grid grid-cols-2 gap-3 px-3 md:-mt-[90px] md:gap-6 md:px-12 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.l} className="rounded-[6px] border border-hair bg-chalk p-5 transition-transform duration-300 hover:-translate-y-1 md:p-9">
+              <span className="mb-4 grid h-10 w-10 place-items-center rounded-full bg-lime text-terra md:mb-6"><s.icon className="h-5 w-5" strokeWidth={1.6} /></span>
               <p className="text-[30px] font-medium leading-none tracking-[-0.04em] md:text-[44px] xl:text-[52px]">{s.v}</p>
               <p className="mt-3 text-[12px] text-stone md:mt-[18px] md:text-[13px]">{s.l}</p>
             </div>
@@ -83,20 +98,20 @@ function Home() {
       </section>
 
       <section className="container-x grid grid-cols-12 gap-6 py-24 md:py-[160px]">
-        <p className="eyebrow col-span-12 lg:col-span-3 lg:pt-[46px]">Services Index</p>
+        <p className="eyebrow col-span-12 lg:col-span-3 lg:pt-[46px]">Services</p>
         <div className="col-span-12 border-t border-hair lg:col-span-9">
           {SERVICES.map((s, i) => {
             const open = openSvc === i;
             return (
               <div key={s.n} className="border-b border-hair">
                 <button type="button" onClick={() => setOpenSvc(open ? -1 : i)} aria-expanded={open} className="group flex w-full items-center py-8 text-left md:py-10">
-                  <span className="w-10 shrink-0 text-[12px] text-stone md:w-[60px]">{s.n}</span>
+                  <span className="mr-4 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-hair text-terra md:mr-5"><s.icon className="h-[18px] w-[18px]" strokeWidth={1.6} /></span>
                   <span className="min-w-0 pr-4 text-[22px] font-medium tracking-[-0.02em] transition-colors group-hover:text-terra md:text-[28px]">{s.title}</span>
                   <span className="ml-auto"><Arrow open={open} /></span>
                 </button>
                 <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="overflow-hidden">
-                    <div className="grid gap-4 pb-10 pl-10 text-[14px] leading-[22px] text-stone md:ml-[60px] md:grid-cols-3 md:gap-10 md:pl-0">
+                    <div className="grid gap-4 pb-10 text-[14px] leading-[22px] text-stone md:ml-[60px] md:grid-cols-3 pl-14 md:gap-10 md:pl-0">
                       {s.items.map((it) => <p key={it}>{it}</p>)}
                     </div>
                   </div>
