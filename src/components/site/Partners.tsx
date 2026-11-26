@@ -20,8 +20,8 @@ export function PartnersSection() {
         <div className="grid gap-5 sm:grid-cols-3 md:col-span-9">
           {PARTNERS.map(({ logo, abbr, name, role, icon: Icon }) => (
             <div key={abbr} className="group flex flex-col rounded-[6px] border border-hair bg-chalk p-6 shadow-raise transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-lift">
-              <div className="grid h-[120px] place-items-center rounded-[4px] bg-paper p-4 shadow-hair">
-                <img src={logo} alt={`${name} logo`} loading="lazy" className="h-full w-full object-contain" />
+              <div className="flex h-[120px] items-center justify-center overflow-hidden rounded-[4px] bg-paper p-4 shadow-hair">
+                <img src={logo} alt={`${name} logo`} loading="lazy" className="h-[88px] w-auto max-w-full object-contain" />
               </div>
               <div className="mt-5 flex items-center gap-2">
                 <Icon className="h-4 w-4 text-terra" aria-hidden="true" />

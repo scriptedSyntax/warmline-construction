@@ -28,8 +28,8 @@ export function SiteFooter() {
           <p className="mt-4 max-w-[320px] text-[13px] leading-5 text-lime/60">NCA Class 5 contractor delivering buildings, roads and water works across Kenya since 2013.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {PARTNERS.map((p) => (
-              <span key={p.abbr} className="grid h-12 w-[76px] place-items-center rounded-[4px] bg-paper p-1.5" title={p.name}>
-                <img src={p.logo} alt={`${p.abbr} logo`} loading="lazy" className="h-full w-full object-contain" />
+              <span key={p.abbr} className="flex h-12 w-[76px] items-center justify-center rounded-[4px] bg-paper p-1.5" title={p.name}>
+                <img src={p.logo} alt={`${p.abbr} logo`} loading="lazy" className="h-9 w-auto max-w-full object-contain" />
               </span>
             ))}
           </div>
