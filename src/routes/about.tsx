@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import glass from "@/assets/eps-glass-grid.jpg";
 import { CtaBanner, PageHeader } from "@/components/site/PageHeader";
+import { PartnersSection } from "@/components/site/Partners";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -90,6 +91,8 @@ function About() {
           ))}
         </div>
       </section>
+
+      <PartnersSection />
 
       <CtaBanner title="Let's talk about your next project.">
         <Link to="/contact" className="inline-flex h-12 items-center gap-3 rounded-full bg-terra px-7 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">Contact us <span aria-hidden="true">→</span></Link>
