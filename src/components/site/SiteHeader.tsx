@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SITE, whatsappLink } from "@/lib/site";
+import { BrandLogo } from "./BrandLogo";
 
 export const NAV = [
   { to: "/services", label: "Services" },
@@ -13,8 +14,9 @@ export const NAV = [
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`text-[20px] font-semibold tracking-[-0.03em] ${className}`}>
-      Ledanie Construction<span className="text-terra">.</span>
+    <span className={`inline-flex items-center gap-2.5 font-semibold ${className}`}>
+      <BrandLogo className="h-9 w-9 md:h-10 md:w-10" />
+      <span className="text-[16px] leading-5 md:text-[19px]">Ledanie Construction<span className="text-terra">.</span></span>
     </span>
   );
 }

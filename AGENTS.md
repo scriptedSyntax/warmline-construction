@@ -33,3 +33,5 @@ use the editor.
 - Site chrome (header, footer, floating WhatsApp/back-to-top/popups) lives in `src/components/site` and is mounted once in `__root.tsx`; pages only render content.
 - Estimator math lives in `src/lib/estimator.ts` (pure, tested in `src/test/estimator.test.ts`); UI must not duplicate rates.
 - Contact inquiries are validated with zod and inserted server-side via `submitInquiry` into `contact_submissions` (RLS on, no public policies).
+- Estimator requests are validated with the shared schema and priced server-side before private storage and results; this keeps consent and quoted values trustworthy.
+- Generate estimate PDFs in the browser from the saved server result, with the shared logo placeholder and CSS colour tokens; prepare the Blob before download to preserve mobile user activation.

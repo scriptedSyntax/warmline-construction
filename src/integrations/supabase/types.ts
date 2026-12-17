@@ -24,6 +24,7 @@ export type Database = {
           phone: string
           project_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -41,6 +42,58 @@ export type Database = {
           name?: string
           phone?: string
           project_type?: string
+        }
+        Relationships: []
+      }
+      estimate_requests: {
+        Row: {
+          area: number
+          consent_at: string
+          consent_version: string
+          contact_consent: boolean
+          created_at: string
+          id: string
+          method: string
+          months: number
+          name: string
+          phone: string
+          price_high: number
+          price_low: number
+          project_type: string
+          storeys: number
+        }
+        ComputedFields: never
+        Insert: {
+          area: number
+          consent_at?: string
+          consent_version: string
+          contact_consent: boolean
+          created_at?: string
+          id?: string
+          method: string
+          months: number
+          name: string
+          phone: string
+          price_high: number
+          price_low: number
+          project_type: string
+          storeys: number
+        }
+        Update: {
+          area?: number
+          consent_at?: string
+          consent_version?: string
+          contact_consent?: boolean
+          created_at?: string
+          id?: string
+          method?: string
+          months?: number
+          name?: string
+          phone?: string
+          price_high?: number
+          price_low?: number
+          project_type?: string
+          storeys?: number
         }
         Relationships: []
       }

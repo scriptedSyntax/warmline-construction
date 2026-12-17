@@ -1,7 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUp, Send, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BadgeCheck, FileText, Send, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { whatsappLink } from "@/lib/site";
+import { Button } from "@/components/ui/button";
+import { BrandLogo } from "./BrandLogo";
 
 const WA_KEY = "ledanie-wa-prompt-seen";
 const OFFER_KEY = "ledanie-offer-seen";
@@ -15,7 +17,7 @@ export function WhatsAppGlyph({ className = "h-6 w-6" }: { className?: string })
 }
 
 const QUICK = [
-  "How much would a 3-bedroom house cost?",
+  "I'd like a free quotation for my project.",
   "Do you build with EPS panels?",
   "Can you quote cabro paving for my compound?",
 ];
@@ -93,7 +95,7 @@ export function FloatingActions() {
               <button type="button" onClick={() => setWaOpen(false)} className="ml-auto grid h-8 w-8 place-items-center rounded-full text-lime/70 hover:text-lime" aria-label="Close chat"><X className="h-4 w-4" /></button>
             </div>
             <div className="space-y-2 bg-chalk p-4">
-              <p className="max-w-[85%] rounded-[10px] rounded-tl-[2px] bg-paper px-3.5 py-2.5 text-[13px] leading-5">Hello 👋 Planning a build? Type your question and we'll continue on WhatsApp.</p>
+              <p className="max-w-[85%] rounded-[8px] rounded-tl-[2px] bg-paper px-3.5 py-2.5 text-[13px] leading-5">Hello 👋 Let's talk about your build. Get a free quotation — send us your project details on WhatsApp.</p>
               <div className="flex flex-col items-end gap-1.5 pt-1">
                 {QUICK.map((q) => (
                   <button key={q} type="button" onClick={() => sendWa(q)} className="rounded-full border border-hair bg-lime px-3 py-1.5 text-right text-[12px] shadow-hair transition-[border-color,color,box-shadow] duration-200 hover:border-terra hover:text-terra hover:shadow-raise">{q}</button>
@@ -135,22 +137,20 @@ export function FloatingActions() {
       {offerOpen && (
         <div className="fixed inset-0 z-[60] grid place-items-center p-5" role="dialog" aria-modal="true" aria-labelledby="offer-title">
           <button type="button" className="absolute inset-0 animate-in fade-in bg-ink/40 backdrop-blur-[2px]" onClick={() => setOfferOpen(false)} aria-label="Close" />
-          <div className="relative w-full max-w-[520px] animate-in fade-in zoom-in-95 rounded-[10px] border border-hair bg-lime p-8 shadow-float duration-300 md:p-12">
+          <div className="relative w-full max-w-[520px] animate-in fade-in zoom-in-95 overflow-hidden rounded-[8px] border border-hair bg-lime p-7 shadow-float duration-300 md:p-10">
             <button type="button" onClick={() => setOfferOpen(false)} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full text-stone hover:bg-chalk hover:text-ink" aria-label="Close offer">
               <X className="h-4 w-4" />
             </button>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terra">Free · 60 seconds</p>
+            <div className="mb-7 flex items-center gap-3"><BrandLogo className="h-11 w-11 text-terra" /><span className="text-sm font-medium">Ledanie Construction</span></div>
+            <p className="flex items-center gap-2 text-[12px] font-medium text-terra"><BadgeCheck className="h-4 w-4" /> Free quotation · No obligation</p>
             <h2 id="offer-title" className="mt-4 text-[28px] font-medium leading-[32px] tracking-[-0.025em] md:text-[34px] md:leading-[38px]">
-              Planning a build in Kenya?
+              Your next build starts with a free quotation.
             </h2>
-            <p className="mt-4 text-[15px] leading-6 text-stone">Find out your estimated construction cost in 60 seconds.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Link to="/estimator" onClick={() => setOfferOpen(false)} className="inline-flex h-12 items-center rounded-full bg-terra px-6 text-[14px] font-medium text-primary-foreground shadow-btn transition-[background-color,box-shadow] duration-200 hover:bg-ink hover:shadow-btn-up">
-                Calculate my build cost →
-              </Link>
-              <button type="button" onClick={() => setOfferOpen(false)} className="border-b border-hair pb-0.5 text-[13px] text-stone hover:text-ink">
-                Maybe later
-              </button>
+            <p className="mt-4 text-[15px] leading-6 text-stone">Know your ballpark build cost, download your branded estimate, and talk to our team about a detailed quotation.</p>
+            <div className="mt-7 flex flex-col gap-3">
+              <Button asChild className="h-12 rounded-full"><Link to="/estimator" onClick={() => setOfferOpen(false)}><FileText /> Get my free estimate <ArrowUpRight /></Link></Button>
+              <Button asChild variant="outline" className="h-12 rounded-full"><a href={whatsappLink("Hello Ledanie, I'd like a free quotation for my project.")} target="_blank" rel="noreferrer" onClick={() => setOfferOpen(false)}><WhatsAppGlyph className="h-4 w-4" /> Request a quotation on WhatsApp</a></Button>
+              <Button type="button" variant="ghost" onClick={() => setOfferOpen(false)} className="text-stone">Maybe later</Button>
             </div>
           </div>
         </div>
